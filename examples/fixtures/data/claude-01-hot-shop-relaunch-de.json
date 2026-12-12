@@ -1,0 +1,17 @@
+{
+  "id": "msg_demo_01",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"is_spam\": false, \"intent\": \"sales_inquiry\", \"score\": 92, \"tier\": \"hot\", \"language\": \"de\", \"contact\": {\"first_name\": \"Jonas\", \"last_name\": \"Krüger\", \"company\": \"Kaffeerösterei Nord GmbH\", \"job_title\": \"Geschäftsführer\", \"phone\": \"040 1234567\"}, \"need\": \"Shop-Relaunch von WooCommerce auf Shopify mit Abo-Funktion und JTL-Anbindung.\", \"budget\": \"ca. 25.000 EUR\", \"timeline\": \"Go-live vor Ostern\", \"reasons\": [\"22 Mitarbeitende in Hamburg: passt zur Zielgruppe\", \"Konkreter Bedarf (Shopify, Abos, JTL)\", \"Budget von 25.000 EUR genannt\", \"Klarer Zeitrahmen und Gesprächswunsch\"], \"missing_info\": [\"Anzahl der Produkte\", \"Aktuelle Besucherzahlen\"], \"suggested_reply\": \"Hallo Herr Krüger,\\n\\nvielen Dank für Ihre Anfrage! Ein Umzug auf Shopify mit Abo-Funktion und JTL-Anbindung ist genau die Art Projekt, die wir regelmäßig umsetzen. Ein Go-live vor Ostern ist realistisch, wenn wir zeitnah starten.\\n\\nPasst Ihnen ein 30-minütiges Telefonat am Dienstag oder Mittwoch nächster Woche? Ich rufe Sie gerne unter 040 1234567 an.\\n\\nViele Grüße\\nAnna Weber, Muster Digital GmbH\"}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 812,
+    "output_tokens": 410
+  }
+}

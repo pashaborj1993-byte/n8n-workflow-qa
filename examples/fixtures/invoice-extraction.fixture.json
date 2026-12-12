@@ -1,0 +1,32 @@
+{
+  "workflow": "../workflows/invoice-extraction.json",
+  "mocks": { "Email Accounting": { "passthrough": true } },
+  "cases": [
+    {
+      "name": "a clean 19% invoice is extracted and returned to the caller",
+      "webhook": { "body": {}, "binary": { "data": { "file": "data/invoice-01-it-services-19.pdf", "mimeType": "application/pdf" } } },
+      "mocks": { "Claude: Extract Invoice": { "$file": "data/claude-invoice-01-it-services-19.json" } },
+      "expect": {
+        "reached": ["Respond: Extracted"],
+        "notReached": ["Email Accounting"],
+        "output": { "Parse & Validate": { "invoice": { "invoice_number": "RE-2026-1148" } } },
+        "input": { "Claude: Extract Invoice": { "claude_request": { "messages": [{ "content": { "$contains": { "type": "document" } } }] } } }
+      }
+    },
+    {
+      "name": "an invoice with arithmetic errors goes to accounting for review",
+      "webhook": { "body": {}, "binary": { "data": { "file": "data/invoice-04-invoice-with-errors.pdf", "mimeType": "application/pdf" } } },
+      "mocks": { "Claude: Extract Invoice": { "$file": "data/claude-invoice-04-invoice-with-errors.json" } },
+      "expect": {
+        "path": ["Parse & Validate", "Build Review Email", "Email Accounting", "Respond: Needs Review"],
+        "output": { "Parse & Validate": { "status": "needs_review" } }
+      }
+    },
+    {
+      "name": "an upload without a file goes to review instead of crashing",
+      "webhook": { "body": { "note": "forgot the attachment" } },
+      "mocks": { "Claude: Extract Invoice": { "type": "error", "error": { "type": "invalid_request_error", "message": "no document" } } },
+      "expect": { "reached": ["Email Accounting"], "notReached": ["Respond: Extracted"] }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "workflow": "../workflows/lead-to-crm.json",
+  "mocks": {
+    "Email Reviewer": { "passthrough": true },
+    "HubSpot: Upsert Contact": { "results": [{ "id": "1501", "properties": {} }], "status": "COMPLETE" },
+    "Send Reply to Lead": { "passthrough": true }
+  },
+  "cases": [
+    {
+      "name": "hot lead is approved by the reviewer, saved to HubSpot and answered",
+      "webhook": { "body": { "$file": "data/lead-01-hot-shop-relaunch-de.json" } },
+      "mocks": {
+        "Claude: Qualify Lead": { "$file": "data/claude-01-hot-shop-relaunch-de.json" },
+        "Wait for Decision": { "query": { "decision": "approve" } }
+      },
+      "expect": {
+        "path": ["Parse Qualification", "Email Reviewer", "Wait for Decision", "HubSpot: Upsert Contact", "Send Reply to Lead"],
+        "output": { "Parse Qualification": { "route": "review", "tier": "hot", "score": { "$gte": 60 } } },
+        "input": { "Email Reviewer": { "approval_subject": { "$regex": "^\\[Lead HOT \\d+\\]" } } },
+        "calls": { "HubSpot: Upsert Contact": 1, "Send Reply to Lead": 1 },
+        "params": {
+          "Send Reply to Lead": { "toEmail": "j.krueger@kaffeerösterei-nord.example", "subject": "Re: Anfrage: Relaunch unseres Onlineshops", "text": { "$regex": "Herr Krüger" } },
+          "HubSpot: Upsert Contact": { "url": { "$regex": "hubapi.com" } }
+        },
+        "response": { "$regex": "Approved" }
+      }
+    },
+    {
+      "name": "hot lead rejected by the reviewer never touches the CRM",
+      "webhook": { "body": { "$file": "data/lead-01-hot-shop-relaunch-de.json" } },
+      "mocks": {
+        "Claude: Qualify Lead": { "$file": "data/claude-01-hot-shop-relaunch-de.json" },
+        "Wait for Decision": { "query": { "decision": "reject" } }
+      },
+      "expect": { "reached": ["Rejected"], "notReached": ["HubSpot: Upsert Contact", "Send Reply to Lead"] }
+    },
+    {
+      "name": "spam is archived without asking anyone",
+      "webhook": { "body": { "$file": "data/lead-04-spam-seo.json" } },
+      "mocks": { "Claude: Qualify Lead": { "$file": "data/claude-04-spam-seo.json" } },
+      "expect": {
+        "output": { "Parse Qualification": { "route": "discard" } },
+        "reached": ["Not Qualified (archive)"],
+        "notReached": ["Email Reviewer", "HubSpot: Upsert Contact", "Send Reply to Lead"]
+      }
+    },
+    {
+      "name": "a Claude refusal fails safe to human review",
+      "webhook": { "body": { "$file": "data/lead-03-cold-student-en.json" } },
+      "mocks": {
+        "Claude: Qualify Lead": { "$file": "data/claude-refusal.json" },
+        "Wait for Decision": { "query": { "decision": "reject" } }
+      },
+      "expect": {
+        "output": { "Parse Qualification": { "route": "review", "needs_manual_review": true, "error": { "$regex": "refusal" } } },
+        "reached": ["Email Reviewer"],
+        "notReached": ["HubSpot: Upsert Contact"]
+      }
+    },
+    {
+      "name": "an Anthropic API error also goes to a human instead of crashing",
+      "webhook": { "body": { "$file": "data/lead-03-cold-student-en.json" } },
+      "mocks": {
+        "Claude: Qualify Lead": { "type": "error", "error": { "type": "overloaded_error", "message": "Overloaded" } },
+        "Wait for Decision": { "query": { "decision": "reject" } }
+      },
+      "expect": { "output": { "Parse Qualification": { "route": "review", "error": { "$regex": "Overloaded" } } } }
+    }
+  ]
+}

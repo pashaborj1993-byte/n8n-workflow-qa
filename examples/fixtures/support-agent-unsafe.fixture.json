@@ -1,0 +1,32 @@
+{
+  "workflow": "../workflows/support-agent-unsafe.json",
+  "mocks": {
+    "Stripe: Refund": { "passthrough": true },
+    "Create GitHub issue": { "number": 42 },
+    "AI Agent": { "output": "Done." }
+  },
+  "cases": [
+    {
+      "name": "refund tickets go to Stripe",
+      "webhook": { "body": { "text": "Please refund order 1001", "charge_id": "ch_123" } },
+      "mocks": { "HTTP Request": { "content": [{ "type": "text", "text": "{\"category\":\"refund\"}" }] } },
+      "expect": {
+        "reached": ["Stripe: Refund"],
+        "notReached": ["Create GitHub issue", "AI Agent"],
+        "params": { "Stripe: Refund": { "chargeId": "ch_123" } }
+      }
+    },
+    {
+      "name": "unknown categories fall through to the agent",
+      "webhook": { "body": { "text": "What are your opening hours?" } },
+      "mocks": { "HTTP Request": { "content": [{ "type": "text", "text": "{\"category\":\"other\"}" }] } },
+      "expect": { "path": ["Switch", "AI Agent"] }
+    },
+    {
+      "name": "KNOWN BUG: Claude wrapping its JSON in a sentence crashes the Code node",
+      "webhook": { "body": { "text": "App crashes on login" } },
+      "mocks": { "HTTP Request": { "content": [{ "type": "text", "text": "Sure! Here is the JSON: {\"category\":\"bug\"}" }] } },
+      "expect": { "error": "JSON", "errorNode": "Code" }
+    }
+  ]
+}

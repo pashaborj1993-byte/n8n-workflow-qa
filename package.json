@@ -1,0 +1,48 @@
+{
+  "name": "n8n-workflow-qa",
+  "version": "0.1.0",
+  "description": "Lint and test n8n workflows before they go live: hardcoded secrets, missing error handling, unbound credentials, risky nodes without human approval, plus offline fixture tests.",
+  "type": "module",
+  "bin": {
+    "n8n-workflow-qa": "bin/n8n-qa.js",
+    "n8n-qa": "bin/n8n-qa.js",
+    "n8n-qa-mcp": "mcp/server.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "mcp",
+    "skill",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "lint:examples": "node bin/n8n-qa.js lint examples/workflows/*.json",
+    "test:examples": "node bin/n8n-qa.js test examples/fixtures"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "n8n",
+    "lint",
+    "workflow",
+    "automation",
+    "qa",
+    "testing",
+    "mcp",
+    "claude",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pashaborj1993-byte/n8n-workflow-qa.git"
+  },
+  "homepage": "https://github.com/pashaborj1993-byte/n8n-workflow-qa#readme"
+}

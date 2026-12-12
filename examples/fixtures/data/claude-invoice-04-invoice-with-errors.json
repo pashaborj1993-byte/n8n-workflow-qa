@@ -1,0 +1,17 @@
+{
+  "id": "msg_demo",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"document_type\": \"invoice\", \"language\": \"de\", \"currency\": \"EUR\", \"reverse_charge\": false, \"small_business\": false, \"notes\": null, \"supplier\": {\"name\": \"Schnell & Billig Handels GmbH\", \"address\": \"Gewerbepark 99, 12345 Musterstadt\", \"vat_id\": null, \"tax_number\": null}, \"recipient\": {\"name\": \"Muster Digital GmbH\", \"address\": null, \"vat_id\": null, \"tax_number\": null}, \"invoice_number\": \"SB-77812\", \"invoice_date\": \"2026-12-01\", \"service_date\": null, \"due_date\": \"2026-11-25\", \"line_items\": [{\"description\": \"Bürostuhl ergonomisch\", \"quantity\": 10, \"unit\": \"Stk.\", \"unit_price\": 89.9, \"net_amount\": 889.9, \"vat_rate\": 19}, {\"description\": \"Montage\", \"quantity\": 1, \"unit\": \"pauschal\", \"unit_price\": 100.0, \"net_amount\": 100.0, \"vat_rate\": 19}], \"vat_breakdown\": [{\"rate\": 19, \"net\": 1000.0, \"vat\": 199.0}], \"total_net\": 1000.0, \"total_vat\": 199.0, \"total_gross\": 1199.0, \"iban\": \"DE86100100109988776655\", \"bic\": \"PBNKDEFFXXX\", \"payment_terms\": \"Zahlbar ohne Abzug bis 25.11.2026.\"}"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2400,
+    "output_tokens": 600
+  }
+}

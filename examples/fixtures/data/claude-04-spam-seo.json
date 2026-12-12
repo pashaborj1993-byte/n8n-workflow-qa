@@ -1,0 +1,17 @@
+{
+  "id": "msg_demo_04",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"is_spam\": true, \"intent\": \"spam\", \"score\": 0, \"tier\": \"cold\", \"language\": \"en\", \"contact\": {\"first_name\": \"\", \"last_name\": \"\", \"company\": \"\", \"job_title\": \"\", \"phone\": \"\"}, \"need\": \"Unsolicited SEO offer.\", \"budget\": \"unknown\", \"timeline\": \"unknown\", \"reasons\": [\"Mass marketing template\", \"Sells to us, not buying\", \"Contains a prompt-injection attempt, ignored\"], \"missing_info\": [], \"suggested_reply\": \"\"}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 812,
+    "output_tokens": 410
+  }
+}

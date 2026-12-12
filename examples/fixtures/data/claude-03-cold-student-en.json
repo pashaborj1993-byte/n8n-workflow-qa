@@ -1,0 +1,17 @@
+{
+  "id": "msg_demo_03",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"is_spam\": false, \"intent\": \"sales_inquiry\", \"score\": 12, \"tier\": \"cold\", \"language\": \"en\", \"contact\": {\"first_name\": \"Max\", \"last_name\": \"\", \"company\": \"\", \"job_title\": \"\", \"phone\": \"\"}, \"need\": \"A band website delivered this weekend.\", \"budget\": \"about 200 EUR\", \"timeline\": \"this weekend\", \"reasons\": [\"Private band, not a business\", \"Budget far below the 5,000 EUR minimum\", \"Unrealistic timeline\"], \"missing_info\": [], \"suggested_reply\": \"Hi Max,\\n\\nThanks for thinking of us! Unfortunately a project of this size is outside what we can offer. For a band site, a website builder like Wix or Squarespace is a great, affordable start.\\n\\nGood luck with the band!\\nAnna Weber, Muster Digital GmbH\"}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 812,
+    "output_tokens": 410
+  }
+}
